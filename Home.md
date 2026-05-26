@@ -10,7 +10,7 @@
 
 忆凡尘是一个本地个人 AI 记忆中心。它做的事很朴素：把你在 AI 工具里说过的话原样留在本机，再安静整理成可以回看的经验。
 
-你不需要为了它改变自己的聊天习惯。继续在 OpenClaw、Hermes 里说话、做事、问问题；忆凡尘在旁边记住那些以后还会用到的细节。
+你不需要为了它改变自己的聊天习惯。继续在 OpenClaw、Hermes、Codex 等工具里说话、做事、问问题；忆凡尘在旁边记住那些以后还会用到的细节。
 
 ## 知意
 
@@ -33,9 +33,9 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | `2026.5.26` |
+| 版本 | `2026.5.27` |
 | 仓库 | https://github.com/strmforge/memcore-cloud |
-| Release | https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.26 |
+| Release | https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.27 |
 | 本地页面 | `http://127.0.0.1:9850` |
 
 ## 一句话理解
