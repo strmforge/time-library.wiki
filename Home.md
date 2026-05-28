@@ -33,9 +33,9 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | `2026.5.27` |
+| 版本 | `2026.5.29` |
 | 仓库 | https://github.com/strmforge/memcore-cloud |
-| Release | https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.27 |
+| Release | https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.29 |
 | 本地页面 | `http://127.0.0.1:9850` |
 
 ## 一句话理解
