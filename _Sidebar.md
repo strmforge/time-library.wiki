@@ -11,4 +11,4 @@
 ## 链接
 
 - [GitHub 仓库](https://github.com/strmforge/memcore-cloud)
-- [Release 2026.5.28](https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.28)
+- [Release 2026.5.29](https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.29)
