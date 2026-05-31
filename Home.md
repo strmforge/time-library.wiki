@@ -30,14 +30,15 @@
 
 知意负责看见，行策负责落地。两层连起来，就是忆凡尘说的知行合一。
 
-## 2026.5.30 这一版有什么
+## 2026.5.31 这一版有什么
 
-- **真实任务集 benchmark**：新增多案例 dry-run，用同一批任务形状对比无记忆、只有知意、知意加行策，先看信号质量，再决定是否建设 Replay 反哺队列。
-- **偏好提取更谨慎**：用户纠错、指代澄清、转述材料和创作提示不会因为出现“称呼”“偏好”等词就自动变成长期偏好。
-- **Skill / MCP / Web 版本对齐**：通用知意 Skill、MCP 只读召回、本地页面和安装脚本统一到 `2026.5.30`。
-- **本地运行验收**：已用较大本地数据做运行检查，覆盖 Web、MCP、Replay / benchmark、OpenClaw raw 查询和来源回看。
+- **自然语言纠错入口**：用户在原来的 AI 工具里说“这条记错了”“你理解偏了”时，忆凡尘会先生成勘误候选，而不是误写成长期偏好。
+- **Agent 安装闭环**：仓库提供可直接发给 AI agent 的安装提示；安装器会尽量自动安装 Codex skill，并在 Codex CLI 可用时注册 `yifanchen-zhiyi` MCP。
+- **Hermes 学习心跳**：新增只读 native learning liveness，检查最近是否有 Hermes `background_review`、`skill_manage` 和 skill 文件变化。
+- **Hermes 消费回执**：按 Hermes 官方 MemoryProvider 生命周期补齐 `queue_prefetch` 和 `sync_turn` 回执，记录是否召回、命中多少、source refs 多少。
+- **技能与经验对比**：新增只读 `skill-experience-diff` dry-run，把 Hermes skill 与忆凡尘经验对照，产出待审 adoption / upgrade 候选。
 - **三平台共用本地记忆底座**：OpenClaw、Hermes、Codex 都可以从同一批原始记忆里受益，但各自窗口和 agent 仍分开。
-- **回到来源**：知意经验会尽量带上馆藏号、状态和来源线索，不把没有来路的摘要当事实。
+- **状态账本与上下文最小单元**：新增只读 dry-run，用来复核最新可信判断和可组合上下文；它们不替代 raw。
 
 ## 快速入口
 
@@ -52,9 +53,9 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | `2026.5.30` |
+| 版本 | `2026.5.31` |
 | 仓库 | https://github.com/strmforge/memcore-cloud |
-| Release | https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.30 |
+| Release | https://github.com/strmforge/memcore-cloud/releases/tag/v2026.5.31 |
 | 本地页面 | `http://127.0.0.1:9850` |
 
 ## 一句话理解
