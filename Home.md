@@ -19,7 +19,7 @@ The Wiki is the user manual, not a second changelog. Use it to understand:
 - what Memcore Cloud does;
 - how to install it;
 - how to run the first safe capability check;
-- which local AI tools can connect;
+- which local AI tools are visible and which ones can run a safe check;
 - what source-backed memory means;
 - what boundaries stay in place.
 
@@ -78,6 +78,7 @@ Memcore Cloud keeps the trail of work on your own machine:
 - Claude Desktop and Claude Code CLI stay separate;
 - official-login, relay, and CLI-related records keep attribution boundaries;
 - installing a skill means connection intent, not permission to read chat bodies.
+- finding a local AI tool means Memcore Cloud saw an entry point, not that it can read or import that tool's memory.
 
 ## One Sentence
 
