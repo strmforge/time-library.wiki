@@ -1,85 +1,47 @@
 # Memcore Cloud Wiki
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/strmforge/memcore-cloud/main/assets/brand/yifanchen-logo.jpg" alt="Memcore Cloud" width="220"/>
-</p>
+Memcore Cloud is a local-first, source-backed memory center for AI agents.
 
-<p align="center">
-  <strong>Local-first, source-backed memory for AI agents.</strong>
-</p>
-
-**Memcore Cloud** helps Claude Desktop, Claude Code CLI, Codex, OpenClaw, Hermes, and other local AI tools remember what matters without replacing your original records with summaries.
-
-**忆凡尘 / Yifanchen** remains the Chinese name and codename.
-
-## What This Wiki Is For
-
-The Wiki is the user manual, not a second changelog. Use it to understand:
-
-- what Memcore Cloud does;
-- how to install it;
-- how to run the first safe capability check;
-- which local AI tools are visible and which ones can run a safe check;
-- what source-backed memory means;
-- what boundaries stay in place.
-
-For release history, use [Update history](https://github.com/strmforge/memcore-cloud/blob/main/UPDATE_HISTORY.md). For low-level engineering changes, use [CHANGELOG](https://github.com/strmforge/memcore-cloud/blob/main/CHANGELOG.md).
-
-## 中文概览
-
-Memcore Cloud（忆凡尘 / Yifanchen）是一个本机 AI 记忆中心。它把你在 AI 工具里留下的有用线索保存在自己的电脑上，并尽量带着来源，让下一个窗口、下一个 agent 不用每次从零开始。
-
-它不是新的聊天入口，也不是摘要仓库。原始记录仍然是最高事实；知意和行策只是从原始记录上长出的经验。
+It helps Claude Desktop, Claude Code CLI, Codex, OpenClaw, Hermes, and other local AI tools continue from prior work without replacing original records with summaries.
 
 ## Start Here
 
-- [[安装]]
-- [[第一次使用]]
-- [[平台接入]]
-- [[知意]]
-- [[经验与数据]]
-- [[常见问题]]
+- [Getting Started](Getting-Started.md)
+- [Safe Capability Check](Safe-Capability-Check.md)
+- [AI Tool Boundaries](AI-Tool-Boundaries.md)
+- [Memory Layout](Memory-Layout.md)
+- [Release History](Release-History.md)
 
-## Current Version
+## What It Is
 
-| Item | Value |
-|---|---|
-| Current release | `2026.6.1` |
-| Repository | https://github.com/strmforge/memcore-cloud |
-| Release | https://github.com/strmforge/memcore-cloud/releases/tag/v2026.6.1 |
-| Local page | `http://127.0.0.1:9850` |
-| Local MCP | `http://127.0.0.1:9851/mcp` |
+Memcore Cloud keeps useful local context close to the source:
 
-## Safe First Check
+- original records and raw excerpts;
+- source refs and evidence hashes;
+- corrections and user intent;
+- work experience and validation paths;
+- receipts showing what was read and whether anything was written.
 
-After installation, do not start with real recall. Ask the connected client to call `zhiyi_recall` with:
+The goal is simple: when an AI tool forgets what already happened, it can ask local memory first and answer with evidence.
 
-```json
-{"query":"capability check","mode":"capability_check"}
-```
+## What It Is Not
 
-A healthy first result should say:
+Memcore Cloud is not a hosted chat app, not a cloud summary store, and not a tool that silently reads every app on your machine.
 
-```text
-read_only: true
-recall_performed: false
-raw_excerpt_returned: false
-mcp_tools: ["zhiyi_recall"]
-```
+Finding a local AI tool means Memcore Cloud saw an entry point. Real recall, body parsing, and deeper sync stay behind explicit user action.
 
-Real memory recall should be tested only after you intentionally choose to do it.
+## 中文
 
-## Core Idea
+忆凡尘的英文产品名是 **Memcore Cloud**。
 
-Memcore Cloud keeps the trail of work on your own machine:
+它是一个本机 AI 记忆中心：让 Claude Desktop、Claude Code CLI、Codex、OpenClaw、Hermes 和其他本机 AI 工具能从过去的工作继续，而不是每次从零开始。
 
-- original records stay original;
-- recalled memories can point back to sources;
-- Claude Desktop and Claude Code CLI stay separate;
-- official-login, relay, and CLI-related records keep attribution boundaries;
-- installing a skill means connection intent, not permission to read chat bodies.
-- finding a local AI tool means Memcore Cloud saw an entry point, not that it can read or import that tool's memory.
+它保留原始记录、来源引用、纠错、知意、行策和使用回执。摘要可以帮助浏览，但不能替代原话。
 
-## One Sentence
+先看：
 
-Memcore Cloud lets the AI tools you already use remember useful context with sources, without turning your private local records into unverifiable summaries.
+- [Getting Started](Getting-Started.md)
+- [Safe Capability Check](Safe-Capability-Check.md)
+- [AI Tool Boundaries](AI-Tool-Boundaries.md)
+- [Memory Layout](Memory-Layout.md)
+- [Release History](Release-History.md)
