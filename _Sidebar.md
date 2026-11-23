@@ -20,4 +20,4 @@
 **Links**
 
 - [Repository](https://github.com/strmforge/time-library)
-- [Release 2026.11.23](https://github.com/strmforge/time-library/releases/tag/v2026.11.23)
+- [Release 2026.11.23.2](https://github.com/strmforge/time-library/releases/tag/v2026.11.23.2)

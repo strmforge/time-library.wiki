@@ -25,6 +25,15 @@ The dialogue being distilled, organised or answered from, to the endpoint you
 chose for that task. A relay is a third party; the built-in local model keeps
 everything on the NAS.
 
+**Can I see what was sent to a model?**
+Yes: **Models** → *What was sent to models*. Every request is kept as the very
+bytes that went out, with where to and what came back.
+
+**How do I know nothing was missed?**
+Each computer compares what it newly collects with the server by itself and
+sends what is missing; the **Devices** page says what was found. `tl.py verify`
+compares everything, from the first turn.
+
 **What if the NAS is off, or gets a new address?**
 The client keeps its read position and resumes; the agents' own session files
 are the buffer. If the NAS's address changes, the client finds the server it
@@ -39,8 +48,10 @@ On the sign-in page, click **Forgot the password?** and give the server key:
 the line in `admin_token.txt` in the server's `data/` folder.
 
 **How do I update?**
-Server: `docker compose pull && docker compose up -d`. Clients follow the
-server's version by themselves.
+On **Overview**, click **Update to …** when there is a newer version: only the
+server's own program is fetched (under 1 MB), not the image, and a version that
+does not work is gone back from by itself. Clients follow the server's version
+by themselves.
 
 **Where did the earlier version's features go?**
 See [Why A Rebuild](Why-A-Rebuild). Its history can be brought over:
