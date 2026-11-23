@@ -1,47 +1,39 @@
-# Memcore Cloud Wiki
+# Time Library Wiki
 
-Memcore Cloud is a local-first, source-backed memory center for AI agents.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/strmforge/time-library/main/assets/brand/time-library-logo-en.png" alt="Time Library" width="200"/>
+</p>
 
-It helps Claude Desktop, Claude Code CLI, Codex, OpenClaw, Hermes, and other local AI tools continue from prior work without replacing original records with summaries.
+**Time Library / 时间图书馆**: one memory for all your AI agents, on your own
+server, every memory backed by the original words.
 
-## Start Here
+2026.11.23 is a **rebuild**: one server on your NAS and a small client on each
+computer, instead of a full set of services on every computer.
 
-- [Getting Started](Getting-Started.md)
-- [Safe Capability Check](Safe-Capability-Check.md)
-- [AI Tool Boundaries](AI-Tool-Boundaries.md)
-- [Memory Layout](Memory-Layout.md)
-- [Release History](Release-History.md)
+- [Why A Rebuild](Why-A-Rebuild): what changed from 2026.9.11 and why.
+- [Getting Started](Getting-Started): the server on a NAS, then one sentence per agent.
+- [Connecting An Agent](Connecting-An-Agent): how an agent describes itself, checks it, and reports it.
+- [Moving From An Earlier Version](Moving-From-An-Earlier-Version): from 2026.9.11 and before.
+- [FAQ](FAQ)
+- [Release History](Release-History)
 
-## What It Is
-
-Memcore Cloud keeps useful local context close to the source:
-
-- original records and raw excerpts;
-- source refs and evidence hashes;
-- corrections and user intent;
-- work experience and validation paths;
-- receipts showing what was read and whether anything was written.
-
-The goal is simple: when an AI tool forgets what already happened, it can ask local memory first and answer with evidence.
-
-## What It Is Not
-
-Memcore Cloud is not a hosted chat app, not a cloud summary store, and not a tool that silently reads every app on your machine.
-
-Finding a local AI tool means Memcore Cloud saw an entry point. Real recall, body parsing, and deeper sync stay behind explicit user action.
+The [README](https://github.com/strmforge/time-library/blob/main/README.md) covers how it works and what is (and is not) in this version.
 
 ## 中文
 
-忆凡尘的英文产品名是 **Memcore Cloud**。
+<p align="center">
+  <img src="https://raw.githubusercontent.com/strmforge/time-library/main/assets/brand/time-library-logo-zh.png" alt="忆凡尘 时间图书馆" width="200"/>
+</p>
 
-它是一个本机 AI 记忆中心：让 Claude Desktop、Claude Code CLI、Codex、OpenClaw、Hermes 和其他本机 AI 工具能从过去的工作继续，而不是每次从零开始。
+**时间图书馆（忆凡尘）**：所有 AI agent 共用一份记忆，放在你自己的服务器上，每条都带原话凭据。
 
-它保留原始记录、来源引用、纠错、知意、行策和使用回执。摘要可以帮助浏览，但不能替代原话。
+2026.11.23 是一次**重构**：NAS 上一个服务端，每台电脑一个轻客户端，取代"每台电脑一整套服务"。
 
-先看：
+- [为什么重构](为什么重构)：和 2026.9.11 比改了什么、为什么改。
+- [快速开始](快速开始)：先在 NAS 上装服务端，再给每个 agent 一句话。
+- [接入 agent](接入agent)：agent 怎么描述自己、检查、报上来。
+- [从旧版迁移](从旧版迁移)：2026.9.11 及更早的版本。
+- [常见问题](常见问题)
+- [版本历史](版本历史)
 
-- [Getting Started](Getting-Started.md)
-- [Safe Capability Check](Safe-Capability-Check.md)
-- [AI Tool Boundaries](AI-Tool-Boundaries.md)
-- [Memory Layout](Memory-Layout.md)
-- [Release History](Release-History.md)
+[README](https://github.com/strmforge/time-library/blob/main/README.zh-CN.md) 讲它怎么工作、这一版有什么没什么。

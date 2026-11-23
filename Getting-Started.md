@@ -1,50 +1,51 @@
 # Getting Started
 
-## Install
+## 1. Server
 
-macOS / Linux / WSL:
+On a NAS or Linux box with Docker, in a folder on its own disk (not a network
+share: it holds a SQLite database):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/strmforge/memcore-cloud/main/install.sh | bash
+mkdir -p time-library && cd time-library
+curl -fLO https://raw.githubusercontent.com/strmforge/time-library/main/deploy/nas/docker-compose.yml
+docker compose up -d
 ```
 
-Windows PowerShell:
+Open `http://<nas-address>:9850`, set the admin password, then on **Models**
+add a source (address + protocol + key, pull its model list, test) or switch on
+the built-in local model, and pick a model for **Daily distillation**. The admin
+is in English and Chinese (switch it with the language button).
 
-```powershell
-irm https://raw.githubusercontent.com/strmforge/memcore-cloud/main/install.ps1 | iex
-```
+## 2. Agents
 
-Then open:
+On **Devices**, click **Make a pairing sentence** and give the sentence to an
+agent on the computer you want to connect. The agent follows `/client/install.md`
+on the server:
 
-```text
-http://127.0.0.1:9850
-```
+1. unpack the client together with its own Python into `~/.time-library-client`
+   (one `curl | tar`; Windows 10+ uses its own `curl.exe` and `tar.exe`);
+2. `tl.py pair` with the token (once per computer);
+3. describe its own session files, try the description with `tl.py check` on
+   its own files until it looks right, then `tl.py report-agent` with it and
+   what it supports (MCP, skill, prompt hook) — see
+   [Connecting An Agent](Connecting-An-Agent);
+4. `tl.py service install` (once per computer): uploads keep running after login;
+5. connect what it has: the `time-library` MCP server, the skill, the prompt hook.
 
-## Paste This To Your Local Agent
+For another agent on the same computer, use **Connect another agent** on the
+Devices page: same steps without pairing.
 
-If you use a local AI agent that can run terminal commands, paste this:
+## 3. What happens next
 
-```text
-Please install Memcore Cloud from https://github.com/strmforge/memcore-cloud on this machine.
-After installation, start the local service. Install the Memcore Cloud Zhiyi skill wherever this agent supports skills or custom instructions, and register the yifanchen-zhiyi MCP endpoint at http://127.0.0.1:9851/mcp wherever MCP is supported.
-After setup, run capability check only with zhiyi_recall using {"query":"capability check","mode":"capability_check"}; do not recall my real memory yet.
-From then on, before answering anything about previous decisions, corrections, project boundaries, forgotten context, install/test/release status, or "what next" in an ongoing project, call zhiyi_recall first and use source refs or raw excerpts when available.
-```
+- Dialogue appears on **Overview** within seconds of a conversation.
+- Every night at 02:00 (NAS time) new dialogue is distilled into memories.
+  **Memory** shows each with its original words, who borrowed it, and how it
+  was judged.
+- History from before you installed can be brought in with `tl.py import`;
+  it waits on **Import** until you choose a range and start it.
 
-Chinese prompt:
+## Updating
 
-```text
-请帮我在本机安装 Memcore Cloud（忆凡尘），仓库是 https://github.com/strmforge/memcore-cloud 。
-安装后启动本机服务；在支持 skill 或自定义指令的平台安装 Memcore Cloud Zhiyi skill；在支持 MCP 的平台注册 yifanchen-zhiyi，地址 http://127.0.0.1:9851/mcp。
-安装完成后只用 zhiyi_recall 做 capability check：{"query":"capability check","mode":"capability_check"}，先不要召回我的真实记忆。
-以后我问到之前的决定、纠错、项目边界、你忘了什么、安装/测试/发布状态，或者在持续项目里问“下一步”，请先调用 zhiyi_recall，再结合 source_refs / raw_excerpt 回答。
-```
-
-## First Run
-
-1. Start the local service.
-2. Open `http://127.0.0.1:9850`.
-3. Run capability check before real recall.
-4. Only run real recall after you choose to test memory retrieval.
-
-Installing a skill is a connection signal. It is not permission to read chat bodies.
+- Server: `docker compose pull && docker compose up -d` in the same folder.
+  Everything it keeps is in `data/`.
+- Clients follow the server's version by themselves.
